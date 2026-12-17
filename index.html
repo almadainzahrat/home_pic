@@ -86,11 +86,11 @@
             });
         }
 
-        // Load images from highest number to lowest number
+        // Load images from smallest number to highest number
         async function loadImages() {
             const imagePaths = [];
 
-            for (let i = totalImages; i >= 1; i--) {
+            for (let i = 1; i <= totalImages; i++) {
 
                 // Skip missing image 97
                 if (i === 97) {
