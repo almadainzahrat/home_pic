@@ -72,7 +72,7 @@
     <script>
         // Gallery settings
         const gallery = document.getElementById('imageGallery');
-        const totalImages = 119;
+        const totalImages = 134;
 
         // Check whether an image exists and can be loaded
         function checkImage(path) {
@@ -91,11 +91,14 @@
             const imagePaths = [];
 
             for (let i = 1; i <= totalImages; i++) {
+                // Skip missing image 97
+                if (i === 97) {
+                    continue;
+                }
+
                 let path;
 
-                if (i >= 98 && i <= 119) {
-                    path = `g/${i}.jpg`;
-                } else if (i === 97) {
+                if (i >= 98) {
                     path = `g/${i}.jpg`;
                 } else {
                     path = `g/${i}.jpeg`;
