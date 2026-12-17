@@ -4,7 +4,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>عقارات زهرة المدائن</title>
 
     <style>
@@ -14,8 +13,7 @@
             box-sizing: border-box;
         }
 
-        html,
-        body {
+        html, body {
             width: 100%;
             height: 100%;
             overflow: hidden;
@@ -37,8 +35,8 @@
             display: flex;
             gap: 30px;
             height: 100%;
-            width: fit-content;
-            animation: scroll-right 800s linear infinite;
+            width: max-content;
+            animation: scroll-left 800s linear infinite;
         }
 
         .gallery img {
@@ -48,19 +46,20 @@
             flex-shrink: 0;
         }
 
-        @keyframes scroll-right {
-            0% {
-                transform: translateX(-50%);
+        @keyframes scroll-left {
+            from {
+                transform: translateX(0);
             }
 
-            100% {
-                transform: translateX(0);
+            to {
+                transform: translateX(-50%);
             }
         }
     </style>
 </head>
 
 <body>
+
     <div class="gallery-container">
         <div class="gallery" id="imageGallery"></div>
     </div>
@@ -70,11 +69,9 @@
     </audio>
 
     <script>
-        // Gallery settings
         const gallery = document.getElementById('imageGallery');
         const totalImages = 134;
 
-        // Check whether an image exists and can be loaded
         function checkImage(path) {
             return new Promise((resolve) => {
                 const image = new Image();
@@ -86,30 +83,22 @@
             });
         }
 
-        // Load images using the filenames in the GitHub repository
         async function loadImages() {
             const imagePaths = [];
 
-            for (let i = 1; i <= totalImages; i++) {
-                // Skip missing image 97
-                if (i === 97) {
-                    continue;
-                }
+            for (let i = totalImages; i >= 1; i--) {
 
-                let path;
+                if (i === 97) continue;
 
-                if (i >= 98) {
-                    path = `g/${i}.jpg`;
-                } else {
-                    path = `g/${i}.jpeg`;
-                }
+                const extension = i >= 98 ? 'jpg' : 'jpeg';
+                const path = `g/${i}.${extension}`;
 
                 const result = await checkImage(path);
 
                 if (result) {
                     imagePaths.push(result);
                 } else {
-                    console.warn(`Image not found: ${path}`);
+                    console.warn('Image not found:', path);
                 }
             }
 
@@ -118,19 +107,16 @@
                 return;
             }
 
-            // Reverse images to start with the newest picture
-            const reversedImages = [...imagePaths].reverse();
-
-            // Duplicate images for continuous scrolling
-            const allImages = [...reversedImages, ...reversedImages];
+            // Duplicate the reversed list for continuous scrolling
+            const allImages = [...imagePaths, ...imagePaths];
 
             gallery.innerHTML = allImages.map(path =>
                 `<img src="${path}" alt="عقارات زهرة المدائن">`
             ).join('');
 
             console.log('Images loaded:', imagePaths.length);
-            console.log('Missing images:', totalImages - imagePaths.length);
-            console.log('Image list:', reversedImages);
+            console.log('First image:', imagePaths[0]);
+            console.log('Last image:', imagePaths[imagePaths.length - 1]);
         }
 
         loadImages();
@@ -163,5 +149,6 @@
             window.addEventListener('keydown', tryPlay);
         })();
     </script>
+
 </body>
 </html>
