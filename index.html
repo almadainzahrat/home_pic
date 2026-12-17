@@ -38,7 +38,7 @@
             gap: 30px;
             height: 100%;
             width: fit-content;
-            animation: scroll-left 800s linear infinite;
+            animation: scroll-right 800s linear infinite;
         }
 
         .gallery img {
@@ -48,13 +48,13 @@
             flex-shrink: 0;
         }
 
-        @keyframes scroll-left {
+        @keyframes scroll-right {
             0% {
-                transform: translateX(0);
+                transform: translateX(-50%);
             }
 
             100% {
-                transform: translateX(-50%);
+                transform: translateX(0);
             }
         }
     </style>
@@ -118,8 +118,11 @@
                 return;
             }
 
-            // Duplicate images to create continuous scrolling
-            const allImages = [...imagePaths, ...imagePaths];
+            // Reverse images to start with the newest picture
+            const reversedImages = [...imagePaths].reverse();
+
+            // Duplicate images for continuous scrolling
+            const allImages = [...reversedImages, ...reversedImages];
 
             gallery.innerHTML = allImages.map(path =>
                 `<img src="${path}" alt="عقارات زهرة المدائن">`
@@ -127,7 +130,7 @@
 
             console.log('Images loaded:', imagePaths.length);
             console.log('Missing images:', totalImages - imagePaths.length);
-            console.log('Image list:', imagePaths);
+            console.log('Image list:', reversedImages);
         }
 
         loadImages();
