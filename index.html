@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>عقارات زهرة المدائن</title>
 
     <style>
@@ -13,7 +14,8 @@
             box-sizing: border-box;
         }
 
-        html, body {
+        html,
+        body {
             width: 100%;
             height: 100%;
             overflow: hidden;
@@ -35,7 +37,7 @@
             display: flex;
             gap: 30px;
             height: 100%;
-            width: max-content;
+            width: fit-content;
             animation: scroll-left 800s linear infinite;
         }
 
@@ -47,11 +49,11 @@
         }
 
         @keyframes scroll-left {
-            from {
+            0% {
                 transform: translateX(0);
             }
 
-            to {
+            100% {
                 transform: translateX(-50%);
             }
         }
@@ -59,7 +61,6 @@
 </head>
 
 <body>
-
     <div class="gallery-container">
         <div class="gallery" id="imageGallery"></div>
     </div>
@@ -69,9 +70,11 @@
     </audio>
 
     <script>
+        // Gallery settings
         const gallery = document.getElementById('imageGallery');
         const totalImages = 134;
 
+        // Check whether an image exists and can be loaded
         function checkImage(path) {
             return new Promise((resolve) => {
                 const image = new Image();
@@ -83,22 +86,31 @@
             });
         }
 
+        // Load images from highest number to lowest number
         async function loadImages() {
             const imagePaths = [];
 
             for (let i = totalImages; i >= 1; i--) {
 
-                if (i === 97) continue;
+                // Skip missing image 97
+                if (i === 97) {
+                    continue;
+                }
 
-                const extension = i >= 98 ? 'jpg' : 'jpeg';
-                const path = `g/${i}.${extension}`;
+                let path;
+
+                if (i >= 98) {
+                    path = `g/${i}.jpg`;
+                } else {
+                    path = `g/${i}.jpeg`;
+                }
 
                 const result = await checkImage(path);
 
                 if (result) {
                     imagePaths.push(result);
                 } else {
-                    console.warn('Image not found:', path);
+                    console.warn(`Image not found: ${path}`);
                 }
             }
 
@@ -107,7 +119,7 @@
                 return;
             }
 
-            // Duplicate the reversed list for continuous scrolling
+            // Duplicate images to create continuous scrolling
             const allImages = [...imagePaths, ...imagePaths];
 
             gallery.innerHTML = allImages.map(path =>
@@ -117,6 +129,7 @@
             console.log('Images loaded:', imagePaths.length);
             console.log('First image:', imagePaths[0]);
             console.log('Last image:', imagePaths[imagePaths.length - 1]);
+            console.log('Image list:', imagePaths);
         }
 
         loadImages();
@@ -149,6 +162,5 @@
             window.addEventListener('keydown', tryPlay);
         })();
     </script>
-
 </body>
 </html>
